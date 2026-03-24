@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@500;600;700;800&display=swap');
+
+:root {
+  --font-heading: 'Sora', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+
+  --bg-0: #eef3ff;
+  --bg-1: #f7f9ff;
+  --text-strong: #132746;
+  --text-soft: #5d6f8e;
+  --primary: #1358d9;
+  --primary-strong: #0f3e98;
+  --accent: #08a88a;
+  --danger: #c53044;
+  --surface: #ffffff;
+  --surface-2: rgba(255, 255, 255, 0.75);
+  --stroke: #d8e2f1;
+  --shadow-sm: 0 8px 18px rgba(19, 39, 70, 0.08);
+  --shadow-md: 0 18px 42px rgba(19, 39, 70, 0.14);
+  --radius-sm: 12px;
+  --radius-md: 18px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(1200px 620px at 0% -10%, rgba(19, 88, 217, 0.2), transparent 50%),
+    radial-gradient(900px 500px at 100% 0%, rgba(8, 168, 138, 0.16), transparent 45%),
+    linear-gradient(180deg, var(--bg-1), var(--bg-0));
+  color: var(--text-strong);
+  font-family: var(--font-body);
+  margin: 0;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(19, 88, 217, 0.25);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgba(19, 88, 217, 0.22);
+}

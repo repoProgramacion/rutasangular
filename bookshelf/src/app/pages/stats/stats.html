@@ -1,0 +1,52 @@
+<section class="stats-container">
+  <h2>Estadisticas del Catalogo</h2>
+
+  <div class="stats-grid">
+    <article class="stat-card blue">
+      <span class="stat-number">{{ totalBooks() }}</span>
+      <span class="stat-label">Libros totales</span>
+    </article>
+    <article class="stat-card green">
+      <span class="stat-number">{{ availableBooks() }}</span>
+      <span class="stat-label">Disponibles</span>
+    </article>
+    <article class="stat-card purple">
+      <span class="stat-number">{{ averageRating() }}</span>
+      <span class="stat-label">Rating promedio</span>
+    </article>
+    <article class="stat-card orange">
+      <span class="stat-number">{{ availabilityPercent() }}%</span>
+      <span class="stat-label">Disponibilidad</span>
+    </article>
+  </div>
+
+  <div class="sections">
+    <section class="panel">
+      <h3>Libros por genero</h3>
+      @for (item of booksByGenre(); track item.genre) {
+        <div class="genre-row">
+          <span class="genre-name">{{ item.genre }}</span>
+          <div class="bar-container">
+            <div class="bar-fill" [style.width.%]="(item.count / totalBooks()) * 100"></div>
+          </div>
+          <span class="genre-count">{{ item.count }}</span>
+        </div>
+      }
+    </section>
+
+    <section class="panel">
+      <h3>Top 3 mejor valorados</h3>
+      @for (book of topRated(); track book.id; let i = $index) {
+        <div class="top-item">
+          <span class="top-rank">#{{ i + 1 }}</span>
+          <div class="top-data">
+            <a [routerLink]="['/libros', book.id]">{{ book.title }}</a>
+            <small>{{ book.author }} · {{ book.rating }}/5</small>
+          </div>
+        </div>
+      } @empty {
+        <p>No hay datos.</p>
+      }
+    </section>
+  </div>
+</section>

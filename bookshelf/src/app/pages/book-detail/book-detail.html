@@ -1,0 +1,45 @@
+@if (book()) {
+  <section class="detail-container">
+    <a routerLink="/libros" class="back-link">← Volver al catalogo</a>
+
+    <article class="detail-card">
+      <h2>{{ book()!.title }}</h2>
+      <p class="meta">{{ book()!.author }} · {{ book()!.year }} · {{ book()!.genre }}</p>
+
+      <div class="rating">
+        @for (star of [1, 2, 3, 4, 5]; track star) {
+          <span [class.filled]="star <= book()!.rating">★</span>
+        }
+        <span class="rating-text">({{ book()!.rating }}/5)</span>
+      </div>
+
+      <p class="description">{{ book()!.description }}</p>
+
+      <div class="actions">
+        <button type="button" class="btn-toggle" (click)="toggleAvailability()">
+          {{ book()!.available ? 'Marcar no disponible' : 'Marcar disponible' }}
+        </button>
+        <button type="button" class="btn-delete" (click)="deleteAndGoBack()">
+          Eliminar libro
+        </button>
+      </div>
+    </article>
+
+    @if (relatedBooks().length > 0) {
+      <section class="related">
+        <h3>Otros libros del mismo genero</h3>
+        @for (related of relatedBooks(); track related.id) {
+          <a [routerLink]="['/libros', related.id]" class="related-link">
+            {{ related.title }} · {{ related.author }}
+          </a>
+        }
+      </section>
+    }
+  </section>
+} @else {
+  <section class="not-found">
+    <h2>Libro no encontrado</h2>
+    <p>No existe un libro con ID {{ bookId() }}.</p>
+    <a routerLink="/libros" class="btn-back">Volver al catalogo</a>
+  </section>
+}

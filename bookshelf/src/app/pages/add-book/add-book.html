@@ -1,0 +1,59 @@
+<section class="form-container">
+  <div class="header">
+    <h2>Agregar Nuevo Libro</h2>
+    <a routerLink="/libros">Volver al catalogo</a>
+  </div>
+
+  <div class="form">
+    <div class="field">
+      <label>Titulo</label>
+      <input [value]="title()" (input)="title.set($any($event.target).value)" />
+    </div>
+
+    <div class="field">
+      <label>Autor</label>
+      <input [value]="author()" (input)="author.set($any($event.target).value)" />
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label>Ano</label>
+        <input type="number" [value]="year()" (input)="year.set(+$any($event.target).value)" />
+      </div>
+
+      <div class="field">
+        <label>Genero</label>
+        <select [value]="genre()" (change)="genre.set($any($event.target).value)">
+          <option value="Tecnico">Tecnico</option>
+          <option value="Novela">Novela</option>
+          <option value="Historia">Historia</option>
+          <option value="Ciencia">Ciencia</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Rating</label>
+        <input
+          type="number"
+          min="1"
+          max="5"
+          [value]="rating()"
+          (input)="rating.set(+$any($event.target).value)"
+        />
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Descripcion</label>
+      <textarea
+        rows="4"
+        [value]="description()"
+        (input)="description.set($any($event.target).value)"
+      ></textarea>
+    </div>
+
+    <button type="button" class="btn-submit" [disabled]="!isValid()" (click)="submit()">
+      Guardar libro
+    </button>
+  </div>
+</section>

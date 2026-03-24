@@ -1,0 +1,23 @@
+<section class="login-container">
+  <article class="login-card">
+    <h2>Ingreso de demostracion</h2>
+    <p>
+      Esta app no tiene backend ni persistencia. El login activa el estado en memoria con Signals.
+    </p>
+
+    @if (returnUrl() !== '/inicio') {
+      <p class="return-url">Despues del login iras a: <strong>{{ returnUrl() }}</strong></p>
+    }
+
+    <div class="actions">
+      <button type="button" class="btn-reader" (click)="loginAsReader()">
+        Entrar como lector
+      </button>
+      <button type="button" class="btn-admin" (click)="loginAsAdmin()">
+        Entrar como admin
+      </button>
+    </div>
+
+    <a routerLink="/inicio" class="back">Volver al inicio</a>
+  </article>
+</section>

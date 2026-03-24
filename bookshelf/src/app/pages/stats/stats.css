@@ -1,0 +1,148 @@
+.stats-container {
+  display: grid;
+  gap: 20px;
+  padding: 4px 2px;
+}
+
+h2 {
+  color: var(--text-strong);
+  font-family: var(--font-heading);
+  margin: 0;
+}
+
+.stats-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+
+.stat-card {
+  background: linear-gradient(150deg, #fff, rgba(255, 255, 255, 0.8));
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  padding: 18px;
+}
+
+.stat-card.blue {
+  border-top: 4px solid #2f7bf3;
+}
+
+.stat-card.green {
+  border-top: 4px solid #08a88a;
+}
+
+.stat-card.purple {
+  border-top: 4px solid #ff8a00;
+}
+
+.stat-card.orange {
+  border-top: 4px solid #d54157;
+}
+
+.stat-number {
+  color: var(--text-strong);
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.stat-label {
+  color: var(--text-soft);
+  font-size: 13px;
+}
+
+.sections {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 18px;
+}
+
+h3 {
+  color: var(--text-strong);
+  font-family: var(--font-heading);
+  margin-bottom: 12px;
+}
+
+.genre-row {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.genre-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #284263;
+  width: 90px;
+}
+
+.bar-container {
+  background: #e3ebf7;
+  border-radius: 999px;
+  flex: 1;
+  height: 16px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  height: 100%;
+  transition: width 0.35s ease;
+}
+
+.genre-count {
+  color: var(--primary);
+  font-weight: 700;
+  width: 24px;
+}
+
+.top-item {
+  align-items: center;
+  border-bottom: 1px solid #edf1f7;
+  display: flex;
+  gap: 10px;
+  padding: 8px 0;
+}
+
+.top-rank {
+  color: #ff8a00;
+  font-size: 22px;
+  font-weight: 800;
+  width: 38px;
+}
+
+.top-data {
+  display: flex;
+  flex-direction: column;
+}
+
+.top-data a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.top-data a:hover {
+  color: var(--primary-strong);
+}
+
+.top-data small {
+  color: var(--text-soft);
+}
+
+@media (max-width: 900px) {
+  .sections {
+    grid-template-columns: 1fr;
+  }
+}

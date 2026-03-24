@@ -1,0 +1,52 @@
+<section class="catalog">
+  <h2>Catalogo de Libros</h2>
+
+  <div class="filters">
+    <input
+      [value]="bookService.searchTerm()"
+      (input)="bookService.searchTerm.set($any($event.target).value)"
+      placeholder="Buscar por titulo o autor..."
+      class="search-input"
+    />
+    <select
+      [value]="bookService.genreFilter()"
+      (change)="bookService.genreFilter.set($any($event.target).value)"
+    >
+      <option value="">Todos los generos</option>
+      @for (genre of bookService.genres(); track genre) {
+        <option [value]="genre">{{ genre }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="book-grid">
+    @for (book of bookService.filteredBooks(); track book.id) {
+      <article class="book-card">
+        <header class="book-head">
+          <h3>{{ book.title }}</h3>
+          <span [class.available]="book.available" [class.unavailable]="!book.available">
+            {{ book.available ? 'Disponible' : 'No disponible' }}
+          </span>
+        </header>
+
+        <p class="meta">{{ book.author }} · {{ book.year }} · {{ book.genre }}</p>
+        <p class="description">{{ book.description }}</p>
+
+        <div class="book-rating">
+          @for (star of [1, 2, 3, 4, 5]; track star) {
+            <span [class.filled]="star <= book.rating">★</span>
+          }
+        </div>
+
+        <div class="book-actions">
+          <a [routerLink]="['/libros', book.id]" class="btn-detail">Ver detalle</a>
+          <button type="button" class="btn-toggle" (click)="bookService.toggleAvailability(book.id)">
+            {{ book.available ? 'Marcar no disponible' : 'Marcar disponible' }}
+          </button>
+        </div>
+      </article>
+    } @empty {
+      <p class="empty">No se encontraron libros con esos filtros.</p>
+    }
+  </div>
+</section>

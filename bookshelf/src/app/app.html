@@ -1,0 +1,26 @@
+<header class="navbar">
+  <div class="brand">
+    <span class="logo">B</span>
+    <span class="brand-name">BookShelf</span>
+  </div>
+
+  <nav class="main-nav">
+    <a routerLink="/inicio" routerLinkActive="active">Inicio</a>
+    <a routerLink="/libros" routerLinkActive="active">Catalogo</a>
+    <a routerLink="/agregar" routerLinkActive="active">Agregar</a>
+    <a routerLink="/estadisticas" routerLinkActive="active">Stats</a>
+  </nav>
+
+  <div class="auth-box">
+    <span class="user">{{ authService.displayName() }}</span>
+    @if (authService.isAuthenticated()) {
+      <button type="button" class="link-btn" (click)="logout()">Salir</button>
+    } @else {
+      <a routerLink="/login" routerLinkActive="active">Login</a>
+    }
+  </div>
+</header>
+
+<main class="layout">
+  <router-outlet />
+</main>

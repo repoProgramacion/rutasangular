@@ -1,0 +1,35 @@
+<section class="home-container">
+  <h1>BookShelf</h1>
+  <p class="subtitle">Gestiona libros con Angular 21, rutas lazy y estado reactivo con Signals.</p>
+
+  <div class="stats">
+    <article class="card">
+      <span class="card-number">{{ bookService.totalBooks() }}</span>
+      <span class="card-label">Libros Totales</span>
+    </article>
+    <article class="card">
+      <span class="card-number">{{ bookService.availableBooks() }}</span>
+      <span class="card-label">Disponibles</span>
+    </article>
+    <article class="card">
+      <span class="card-number">{{ bookService.averageRating() }}</span>
+      <span class="card-label">Rating Promedio</span>
+    </article>
+  </div>
+
+  <div class="actions">
+    <a routerLink="/libros" class="btn btn-primary">Ver Catalogo</a>
+    <a routerLink="/agregar" class="btn btn-secondary">Agregar Libro</a>
+    <a routerLink="/estadisticas" class="btn btn-outline">Ver Estadisticas</a>
+  </div>
+
+  @if (!authService.isAuthenticated()) {
+    <p class="note">
+      Para agregar libros o ver estadisticas, entra por la ruta de login.
+    </p>
+  } @else {
+    <p class="note">
+      Sesion activa como <strong>{{ authService.displayName() }}</strong>.
+    </p>
+  }
+</section>
